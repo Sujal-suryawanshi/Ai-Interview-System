@@ -23,6 +23,39 @@ if (-not $gitCheck) {
     Exit 1
 }
 
+# Git Profile Configuration Helper
+Write-Host "==========================================================" -ForegroundColor Yellow
+Write-Host "⚙️ GIT PROFILE CONFIGURATION HELPER" -ForegroundColor Yellow
+Write-Host "==========================================================" -ForegroundColor Yellow
+Write-Host "Would you like to configure your Git account identity and clear old cached logins?"
+Write-Host "[1] Yes, configure profile and clear old credentials (Recommended)"
+Write-Host "[2] No, skip and proceed to repository setup"
+$configChoice = Read-Host "Enter choice (1 or 2) [Default: 1]"
+
+if ($configChoice -ne "2") {
+    Write-Host ""
+    Write-Host "[INFO] Configuring Git identity for 'Sujal-suryawanshi'..." -ForegroundColor Cyan
+    git config --global user.name "Sujal-suryawanshi"
+    git config --local user.name "Sujal-suryawanshi"
+    
+    $email = Read-Host "Enter your GitHub email address (e.g. sujal@example.com)"
+    if ($email.Trim() -ne "") {
+        git config --global user.email "$email"
+        git config --local user.email "$email"
+        Write-Host "[SUCCESS] Identity and email configured successfully!" -ForegroundColor Green
+    } else {
+        Write-Host "[WARNING] Email was skipped. Identity configured without email update." -ForegroundColor Yellow
+    }
+
+    Write-Host ""
+    Write-Host "[INFO] Clearing cached Windows Credential Manager logins for GitHub..." -ForegroundColor Yellow
+    # Delete generic and standard credential targets for GitHub
+    cmdkey /delete:LegacyGeneric:target=git:https://github.com 2>$null
+    cmdkey /delete:git:https://github.com 2>$null
+    Write-Host "[SUCCESS] Cached credentials flushed! Git will now prompt you for a fresh login when pushing." -ForegroundColor Green
+    Write-Host ""
+}
+
 # User preferences for complete re-initialization
 Write-Host "[INFO] Preparing to re-initialize the repository..."
 Write-Host ""
@@ -55,8 +88,23 @@ if ($LASTEXITCODE -ne 0) {
     Exit 1
 }
 
-# Set remote URL
-$remoteUrl = "https://github.com/Sujal-suryawanshi/Ai-Interview-System.git"
+# Set remote URL selection to handle credential conflicts
+Write-Host "[INFO] We detected potential GitHub credential conflicts."
+Write-Host "Would you like to specify 'Sujal-suryawanshi' explicitly in the Git URL?"
+Write-Host "This forces GitHub Credential Manager to prompt you to log in as your account,"
+Write-Host "completely bypassing any cached credentials (like Tanvikate6220)."
+Write-Host ""
+Write-Host "[1] Yes, use explicit login URL: https://Sujal-suryawanshi@github.com/... (Recommended)"
+Write-Host "[2] No, use standard URL: https://github.com/..."
+$urlChoice = Read-Host "Enter choice (1 or 2) [Default: 1]"
+
+if ($urlChoice -eq "2") {
+    $remoteUrl = "https://github.com/Sujal-suryawanshi/Ai-Interview-System.git"
+} else {
+    $remoteUrl = "https://Sujal-suryawanshi@github.com/Sujal-suryawanshi/Ai-Interview-System.git"
+}
+
+Write-Host ""
 Write-Host "[INFO] Configuring remote origin to: $remoteUrl"
 
 # Check if origin remote already exists
