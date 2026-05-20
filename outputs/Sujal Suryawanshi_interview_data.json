@@ -1,0 +1,52 @@
+{
+  "name": "Sujal Suryawanshi",
+  "createdAt": "2025-11-14T12:15:55.625692Z",
+  "updatedAt": "2025-11-14T12:15:55.625692Z",
+  "id": 1,
+  "job_description": "java interview",
+  "resume_highlights": [
+    {
+      "highlight": "Developed **ToneMail**, an **AI-powered full-stack email assistant** using **Spring AI, Spring Boot, and Chrome Extension integration** with Gmail, enabling **tone-specific, context-aware email replies** (Formal/Friendly) by extracting thread history and leveraging **prompt engineering** for dynamic response generation. Demonstrated expertise in **REST APIs, cross-origin communication, and browser extension messaging** while delivering a responsive UI with **Tailwind CSS**."
+    },
+    {
+      "highlight": "Built a **dynamic Business Consultation Services website** with **Spring Boot (Web MVC, Data JPA)** and **MySQL**, featuring a **user-friendly inquiry form** for services like **Digital Marketing, SEO, and Web Development**, with backend database storage for service requests. Showcased full-stack proficiency in **frontend-backend integration** and **data-driven workflows**."
+    },
+    {
+      "highlight": "Proficient in **Spring Framework ecosystem** (Spring Boot, Core, Data JPA, Web MVC, REST APIs) with hands-on experience in designing **scalable RESTful Web Services** using **JDBC** and **Swagger UI** for API documentation, validated via **Postman** for functional testing. Applied **SOLID principles** and design patterns (**Singleton, Factory, Builder**) for clean, maintainable architecture."
+    },
+    {
+      "highlight": "Cloud and deployment expertise: Managed **AWS services (EC2, S3 bucket)** for deploying cloud-based applications and configured **Apache Tomcat** for Java web app deployment, ensuring **scalability and performance optimization**."
+    },
+    {
+      "highlight": "Database specialization: Skilled in **MySQL development**, including **query optimization, transaction management (ACID compliance)**, and schema design for high-performance applications, with experience in **data modeling for business logic** (e.g., service inquiry systems)."
+    },
+    {
+      "highlight": "Internship contributions: As a **Full Stack Web Development Intern** at *MUSUMEE House of Brands* (Jun\u2013Aug 2024), contributed to **backend development and API integration** using **Java/Spring Boot**, while earlier at *Golden Dreams Software Solutions* (Jul\u2013Aug 2022), trained in **Microservices, REST APIs, and MySQL** for enterprise-grade solutions."
+    },
+    {
+      "highlight": "Technical breadth: Strong foundation in **Core Java (Java 8), OOP, multithreading, and C++**, complemented by **modern web technologies (Tailwind CSS, Maven, Agile Methodology)**. Adept at **cross-functional collaboration**, problem-solving, and rapid adaptation to emerging tech stacks."
+    }
+  ],
+  "conversations": [
+    {
+      "Question": "Hi Sujal Suryawanshi, welcome to this AI interview! My name is Alex and I'll be your interviewer today. Let's get started!\n\nCan you give me a quick overview of your background and experience?",
+      "Candidate Answer": "My name is Sujata. I'm from, uh, I'm from Nasik. And I recently, uh, pursuing my degree from A.S. in Iwate, and my background is basically, I'm a Java, uh, and spring boot learner. And basically, I have recently completed my internship, uh, from the Museum House of brands, where I gained the house, uh, inland experience, that's all.",
+      "Evaluation": 5.0,
+      "Feedback": "\n    **Strengths**: Your resume highlights impressive technical depth in **Spring Boot, AI integration (Spring AI), REST APIs, and full-stack development**\u2014directly aligning with the Java role. Projects like **ToneMail** and **Business Consultation Services** demonstrate **problem-solving, scalability awareness, and hands-on cloud/AWS experience**.\n\n    **Areas for Enhancement**:\n    1) **Response clarity**: Your verbal answer lacked structure and omitted key achievements (e.g., ToneMail"
+    },
+    {
+      "Question": "Could you elaborate on your key technical skills?",
+      "Candidate Answer": "My skills are Java, Spring boot and basically my skill.",
+      "Evaluation": 4.0,
+      "Feedback": "\n    **Strengths**: Your resume showcases deep **Java/Spring Boot** expertise (e.g., **Spring AI, REST APIs, microservices**), cloud/AWS deployment, and full-stack problem-solving (e.g., **ToneMail"
+    },
+    {
+      "Question": "Could you elaborate on your key technical skills?",
+      "Candidate Answer": "Java. Springwood MySQL.",
+      "Evaluation": 6.0,
+      "Feedback": "\n    **Strengths**: Your resume highlights deep **Java/Spring Boot** expertise (e.g., **Spring AI, REST APIs, MySQL optimization**), aligning well with the role. Projects like **ToneMail** (AI-driven email assistant) and **Business Consultation Services** demonstrate **full-stack proficiency**, **problem-solving**, and **scalable architecture**\u2014key for a Java position. Cloud/AWS and **SOLID principles** add value.\n\n    **Areas for Enhancement**: Your verbal response was **too concise** ("
+    }
+  ],
+  "overall_score": 5.0,
+  "rating": "Average"
+}

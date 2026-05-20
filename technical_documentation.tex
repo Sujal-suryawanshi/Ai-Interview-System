@@ -1,0 +1,91 @@
+\documentclass[12pt, a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\geometry{a4paper, margin=1in}
+
+\title{AI Interview System\\ \large Technical Documentation}
+\author{Sujal Suryawanshi}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\section{System Overview}
+The AI Interview System is an intelligent platform designed to conduct automated job interviews. The application dynamically analyzes a candidate's resume against a provided job description, formulates context-aware questions, conducts a voice-based interactive session, and provides a comprehensive evaluation of the candidate's performance.
+
+\section{Technology Stack}
+\begin{itemize}
+    \item \textbf{Frontend Application Framework:} Streamlit (v1.45.1)
+    \item \textbf{Programming Language:} Python 3.11+
+    \item \textbf{LLM Orchestration:} LiteLLM (v1.70.4) - Supports routing to Mistral, OpenAI, etc.
+    \item \textbf{Speech-to-Text (STT):} Speechmatics API (\texttt{speechmatics-python} v4.0.0)
+    \item \textbf{Text-to-Speech (TTS):} Microsoft Edge TTS (\texttt{edge-tts} v7.0.2)
+    \item \textbf{Audio Processing:} \texttt{sounddevice}, \texttt{scipy}, \texttt{noisereduce}
+    \item \textbf{Document Parsing:} PyPDF2, pypdf
+    \item \textbf{Containerization:} Docker
+\end{itemize}
+
+\section{Architecture and Components}
+
+\subsection{Core Application (\texttt{app.py} and \texttt{main.py})}
+The system offers both a Streamlit-based web interface (\texttt{app.py}) and a terminal-based execution flow (\texttt{main.py}).
+\begin{itemize}
+    \item \textbf{Session State Management:} In \texttt{app.py}, Streamlit's session state is heavily utilized to manage the interview flow (e.g., \texttt{interview\_started}, \texttt{qa\_index}, \texttt{conversations}, \texttt{processing\_audio}).
+    \item \textbf{Asynchronous Execution:} Functions like \texttt{analyze\_candidate\_response\_and\_generate\_new\_question} are executed asynchronously using \texttt{asyncio} to prevent blocking the UI during LLM API calls.
+\end{itemize}
+
+\subsection{LLM Integration (\texttt{utils/llm\_call.py} and \texttt{utils/prompts.py})}
+\begin{itemize}
+    \item \textbf{LiteLLM Integration:} Acts as an abstraction layer to interact with various LLM providers. The default model is configured via the \texttt{LLM\_MODEL} environment variable (default: \texttt{mistral/mistral-large-latest}).
+    \item \textbf{Prompt Engineering:} \texttt{prompts.py} contains well-structured, complex templates for:
+    \begin{itemize}
+        \item Resume parsing and highlight extraction (\texttt{basic\_details}).
+        \item Dynamic generation of subsequent questions based on the candidate's previous answers (\texttt{next\_question\_generation}).
+        \item Comprehensive feedback and scoring generation (\texttt{feedback\_generation}).
+    \end{itemize}
+    \item \textbf{JSON Parsing:} \texttt{parse\_json\_response} ensures robust extraction of JSON objects from LLM outputs, handling Markdown formatting, smart quotes, and trailing commas. It also includes a regex fallback mechanism.
+\end{itemize}
+
+\subsection{Audio Processing and Speech}
+\begin{itemize}
+    \item \textbf{Recording (\texttt{utils/record\_utils.py}):} Handles audio capture using \texttt{sounddevice}. Includes noise reduction using the \texttt{noisereduce} library and validation to ensure the recorded audio is not just silence. In the web app, Streamlit's native \texttt{st.audio\_input} is primarily used.
+    \item \textbf{Speech-to-Text (\texttt{utils/transcript\_audio.py}):} Utilizes the Speechmatics WebSocket client for fast, accurate transcription. It aggregates sentence parts and punctuation into a cohesive transcript string.
+    \item \textbf{Text-to-Speech (\texttt{utils/text\_to\_speech.py}):} Leverages \texttt{edge-tts} to generate high-quality voice outputs (e.g., "Alex", "Aria"). Audio is temporarily saved to the filesystem and played back using \texttt{pygame.mixer}.
+\end{itemize}
+
+\subsection{Candidate Analysis and Evaluation (\texttt{utils/analyze\_candidate.py})}
+\begin{itemize}
+    \item \textbf{Concurrent Processing:} Uses \texttt{asyncio.gather} alongside a \texttt{ThreadPoolExecutor} to simultaneously generate the feedback for the current answer and formulate the next question. This concurrency significantly reduces perceived latency for the end user.
+    \item \textbf{Scoring Mechanism:} Calculates an overall score based on individual answer evaluations extracted from the LLM JSON response and assigns a qualitative rating (Excellent, Good, Average, Poor).
+\end{itemize}
+
+\section{Data Flow and Execution Lifecycle}
+\begin{enumerate}
+    \item \textbf{Initialization:} User uploads a resume (PDF) and inputs a job description.
+    \item \textbf{Parsing:} \texttt{load\_content.py} extracts text from the PDF. The LLM extracts the candidate's name and key resume highlights.
+    \item \textbf{Interview Loop:}
+    \begin{itemize}
+        \item AI generates a greeting or the next contextual question.
+        \item TTS reads the question aloud to the candidate.
+        \item Candidate records their audio response.
+        \item STT transcribes the audio into text.
+        \item LLM analyzes the transcript against the resume and job description, scores the answer, generates feedback, and simultaneously formulates the next logical question.
+    \end{itemize}
+    \item \textbf{Conclusion:} After a predefined number of questions (default 5), the system aggregates all conversation data, calculates the final score, saves the payload as a JSON file locally in the \texttt{outputs/} directory, and displays the comprehensive summary in the UI.
+\end{enumerate}
+
+\section{Environment and Deployment}
+\begin{itemize}
+    \item \textbf{Dependencies:} Managed via \texttt{pyproject.toml} and \texttt{uv.lock} using the \texttt{uv} package manager for ultra-fast resolution, alongside a standard \texttt{requirements.txt}.
+    \item \textbf{Environment Variables:} Requires API keys like \texttt{MISTRAL\_API\_KEY} (or other LLM provider keys) and \texttt{SPEECHMATICS\_API\_KEY} stored in a \texttt{.env} file.
+    \item \textbf{Dockerization:} A \texttt{Dockerfile} is provided to run the application in a \texttt{python:3.11-slim} container. It installs necessary system packages (like \texttt{portaudio19-dev} for audio processing) and uses a \texttt{Makefile} to simplify build (\texttt{make build}) and execution (\texttt{make run}) commands.
+\end{itemize}
+
+\end{document}
